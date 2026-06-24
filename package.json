@@ -2,6 +2,7 @@
   "name": "bfhl-challenge",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Chitkara Full Stack Engineering Challenge - BFHL Hierarchy Builder",
   "scripts": {
     "build": "npm run build --prefix frontend",

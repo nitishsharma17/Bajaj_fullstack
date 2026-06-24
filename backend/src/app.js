@@ -20,6 +20,11 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/bfhl", bfhlRouter);
+app.use("/_/backend/bfhl", bfhlRouter);
+
+app.get("/_/backend/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
 
 app.use((_req, res) => {
   res.status(404).json({ error: "Route not found." });

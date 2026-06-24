@@ -6,7 +6,6 @@ function assert(condition, message) {
 
 function runTests() {
   const tests = [];
-
   const test = (name, fn) => tests.push({ name, fn });
 
   test("validates single-letter edges", () => {
@@ -42,15 +41,31 @@ function runTests() {
     assert(summary.largest_tree_root === "A");
   });
 
-  test("detects cycles", () => {
+  test("detects 3-node directed cycle", () => {
     const { uniqueEdges } = partitionEdges(["A->B", "B->C", "C->A"]);
     const { hierarchies, summary } = processGraph(uniqueEdges);
     assert(hierarchies.length === 1);
     assert(hierarchies[0].has_cycle === true);
     assert(hierarchies[0].root === "A");
-    assert(hierarchies[0].tree && Object.keys(hierarchies[0].tree).length === 0);
+    assert(Object.keys(hierarchies[0].tree).length === 0);
+    assert(hierarchies[0].depth === undefined);
     assert(summary.total_cycles === 1);
     assert(summary.total_trees === 0);
+  });
+
+  test("detects 2-node directed cycle", () => {
+    const { uniqueEdges } = partitionEdges(["A->B", "B->A"]);
+    const { hierarchies } = processGraph(uniqueEdges);
+    assert(hierarchies[0].has_cycle === true);
+    assert(hierarchies[0].root === "A");
+  });
+
+  test("diamond is not a cycle", () => {
+    const { uniqueEdges } = partitionEdges(["A->B", "A->C", "B->D", "C->D"]);
+    const { hierarchies, summary } = processGraph(uniqueEdges);
+    assert(hierarchies[0].has_cycle === false);
+    assert(summary.total_cycles === 0);
+    assert(hierarchies[0].tree.B.D !== undefined);
   });
 
   test("handles disconnected components", () => {
@@ -61,16 +76,18 @@ function runTests() {
   });
 
   test("first parent wins in diamond", () => {
-    const { uniqueEdges } = partitionEdges([
-      "A->B",
-      "A->C",
-      "B->D",
-      "C->D",
-    ]);
+    const { uniqueEdges } = partitionEdges(["A->B", "A->C", "B->D", "C->D"]);
     const { hierarchies } = processGraph(uniqueEdges);
     assert(hierarchies[0].root === "A");
     assert(hierarchies[0].tree.B.D !== undefined);
     assert(hierarchies[0].tree.C && Object.keys(hierarchies[0].tree.C).length === 0);
+  });
+
+  test("cycle with tree tail marks component cyclic", () => {
+    const { uniqueEdges } = partitionEdges(["D->A", "A->B", "B->C", "C->A"]);
+    const { hierarchies } = processGraph(uniqueEdges);
+    assert(hierarchies[0].has_cycle === true);
+    assert(hierarchies[0].root === "D");
   });
 
   let passed = 0;

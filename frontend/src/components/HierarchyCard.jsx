@@ -6,10 +6,15 @@ export default function HierarchyCard({ hierarchy, index }) {
   return (
     <article className="card">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-lg font-semibold">
-          Hierarchy {index + 1}
-          <span className="ml-2 font-mono text-accent">({root})</span>
-        </h3>
+        <div>
+          <h3 className="text-lg font-semibold">
+            Hierarchy {index + 1}
+            <span className="ml-2 font-mono text-accent">({root})</span>
+          </h3>
+          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            {has_cycle ? "Cyclic component" : "Acyclic tree"}
+          </p>
+        </div>
         <div className="flex flex-wrap gap-2">
           {has_cycle ? (
             <span className="badge bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
@@ -27,7 +32,7 @@ export default function HierarchyCard({ hierarchy, index }) {
           )}
         </div>
       </div>
-      <TreeVisualization root={root} tree={tree} hasCycle={has_cycle} />
+      <TreeVisualization root={root} tree={tree} hasCycle={has_cycle} depth={depth} />
     </article>
   );
 }

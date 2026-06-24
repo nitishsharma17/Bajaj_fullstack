@@ -1,4 +1,6 @@
+import { setCorsHeaders } from "../lib/bfhlHandler.js";
+
 export default function handler(_req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.json({ status: "ok" });
+  setCorsHeaders(res);
+  res.status(200).json({ status: "ok" });
 }

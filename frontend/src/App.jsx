@@ -4,7 +4,7 @@ import HierarchyCard from "./components/HierarchyCard.jsx";
 import SummarySection from "./components/SummarySection.jsx";
 import TagList from "./components/TagList.jsx";
 
-const API_URL = import.meta.env.VITE_API_URL || "";
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
 export default function App() {
   const [dark, setDark] = useState(true);

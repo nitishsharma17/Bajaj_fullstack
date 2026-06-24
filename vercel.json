@@ -1,12 +1,21 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "framework": null,
-  "installCommand": "npm install --prefix frontend",
-  "buildCommand": "npm run build --prefix frontend",
-  "outputDirectory": "frontend/dist",
-  "rewrites": [
-    { "source": "/bfhl", "destination": "/api/bfhl" },
-    { "source": "/health", "destination": "/api/health" }
+  "builds": [
+    {
+      "src": "api/**/*.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "frontend/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    { "src": "/bfhl", "dest": "/api/bfhl" },
+    { "src": "/health", "dest": "/api/health" },
+    { "src": "/(.*)", "dest": "/frontend/$1" }
   ]
 }

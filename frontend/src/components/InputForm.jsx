@@ -13,7 +13,15 @@ invalid
 Z->`;
 
 export default function InputForm({ value, onChange, onSubmit, loading }) {
-  const validation = useMemo(() => parseEdgeInput(value), [value]);
+  const validation = useMemo(() => parseEdgeInput(value), [value]) ?? {
+    entries: [],
+    lineResults: [],
+    errors: [],
+    blockingErrors: [],
+    validCount: 0,
+    invalidCount: 0,
+    canSubmit: false,
+  };
 
   const loadSample = () => onChange(SAMPLE_DATA);
 
@@ -28,7 +36,7 @@ export default function InputForm({ value, onChange, onSubmit, loading }) {
     if (!validation.canSubmit) {
       const msg =
         validation.blockingErrors[0]?.reason ||
-        (validation.entries.length === 0 ? "Input cannot be empty." : "Cannot submit.");
+        ((validation.entries?.length ?? 0) === 0 ? "Input cannot be empty." : "Cannot submit.");
       onSubmit(null, msg);
       return;
     }

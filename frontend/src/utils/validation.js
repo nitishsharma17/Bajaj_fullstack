@@ -27,6 +27,10 @@ export function isValidEdgeFormat(value) {
 }
 
 export function parseEdgeInput(raw) {
+  if (typeof raw !== "string") {
+    raw = "";
+  }
+
   const trimmed = raw.trim();
 
   if (!trimmed) {
@@ -34,6 +38,9 @@ export function parseEdgeInput(raw) {
       entries: [],
       lineResults: [],
       errors: [{ line: 0, value: "", reason: "Input cannot be empty" }],
+      blockingErrors: [],
+      validCount: 0,
+      invalidCount: 0,
       canSubmit: false,
     };
   }

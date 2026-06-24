@@ -178,7 +178,19 @@ Repo: [github.com/nitishsharma17/Bajaj_fullstack](https://github.com/nitishsharm
 
 1. Go to [vercel.com/new](https://vercel.com/new)
 2. Import **Bajaj_fullstack** from GitHub
-3. Vercel auto-reads `vercel.json` — no manual build settings needed
+3. Use these settings (or leave defaults — `vercel.json` overrides them):
+
+| Setting | Value |
+|---------|--------|
+| **Framework Preset** | **Other** (not Node, not Express) |
+| **Root Directory** | `./` |
+| **Build Command** | `npm run build --prefix frontend` |
+| **Output Directory** | `frontend/dist` |
+| **Install Command** | `npm install --prefix frontend` |
+
+> **Important:** Do **not** add a `PORT` env var on Vercel. Do **not** use the dual-service (frontend + Express backend) preset — the API runs as serverless functions in the `api/` folder.
+
+If a previous deploy failed with *"No entrypoint found"*, delete the project and re-import, or go to **Settings → General → Framework** and set it to **Other**, then redeploy.
 
 ### Step 3 — Add Environment Variables
 

@@ -166,27 +166,66 @@ curl -X POST http://localhost:3001/bfhl \
 npm run test:logic
 ```
 
-## Deployment
+## Deployment on Vercel (recommended)
 
-### Option A — Vercel (recommended for full-stack)
+Everything — **API + frontend** — deploys from one Vercel project.
 
-1. Push the repo to GitHub.
-2. Import the project in [Vercel](https://vercel.com).
-3. Set environment variables (`FULL_NAME`, `EMAIL_ID`, `COLLEGE_ROLL_NUMBER`, `DATE_OF_BIRTH`).
-4. Set frontend build:
-   - **Build command:** `cd frontend && npm install && npm run build`
-   - **Output directory:** `frontend/dist`
-5. Deploy — API at `/bfhl`, frontend at `/`.
+### Step 1 — Push to GitHub
 
-Update `frontend/.env` for production:
+Repo: [github.com/nitishsharma17/Bajaj_fullstack](https://github.com/nitishsharma17/Bajaj_fullstack)
 
+### Step 2 — Import on Vercel
+
+1. Go to [vercel.com/new](https://vercel.com/new)
+2. Import **Bajaj_fullstack** from GitHub
+3. Vercel auto-reads `vercel.json` — no manual build settings needed
+
+### Step 3 — Add Environment Variables
+
+In **Project → Settings → Environment Variables**, add:
+
+| Name | Value |
+|------|-------|
+| `FULL_NAME` | `nitishkumarsharma` |
+| `EMAIL_ID` | `nitish0505.be23@chitkara.edu.in` |
+| `COLLEGE_ROLL_NUMBER` | `2310990505` |
+| `DATE_OF_BIRTH` | `17072004` |
+
+Apply to **Production**, **Preview**, and **Development**.
+
+### Step 4 — Deploy
+
+Click **Deploy**. After ~1–2 minutes you get:
+
+| URL | Purpose |
+|-----|---------|
+| `https://your-app.vercel.app` | Frontend UI |
+| `https://your-app.vercel.app/bfhl` | API endpoint (evaluator calls this) |
+| `https://your-app.vercel.app/health` | Health check |
+
+### Step 5 — Submission form
+
+| Field | Value |
+|-------|-------|
+| **API base URL** | `https://your-app.vercel.app` |
+| **Frontend URL** | `https://your-app.vercel.app` |
+| **GitHub repo** | `https://github.com/nitishsharma17/Bajaj_fullstack` |
+
+### Test deployed API
+
+```bash
+curl -X POST https://your-app.vercel.app/bfhl \
+  -H "Content-Type: application/json" \
+  -d "{\"data\":[\"A->B\",\"A->C\",\"B->D\"]}"
 ```
-VITE_API_URL=
-```
 
-(Empty uses same origin — works with Vercel routing.)
+### How it works
 
-### Option B — Render (API) + static frontend
+- `api/bfhl.js` — serverless function (CORS enabled)
+- `vercel.json` — rewrites `/bfhl` → `/api/bfhl`, serves `frontend/dist`
+- Frontend calls same-origin `/bfhl` (no `VITE_API_URL` needed on Vercel)
+
+### Option B — Render (API only)
 
 **API (Render)**
 

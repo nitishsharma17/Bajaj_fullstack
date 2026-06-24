@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: bfhl-api
+    env: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: FULL_NAME
+        sync: false
+      - key: EMAIL_ID
+        sync: false
+      - key: COLLEGE_ROLL_NUMBER
+        sync: false
+      - key: DATE_OF_BIRTH
+        sync: false
